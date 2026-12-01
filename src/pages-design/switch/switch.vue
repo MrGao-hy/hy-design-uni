@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

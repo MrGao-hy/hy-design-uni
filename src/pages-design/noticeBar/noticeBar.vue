@@ -45,11 +45,11 @@
 </template>
 
 <script setup lang="ts">
-import type { DirectionType, JustifyContentType } from '@/package/libs/typing'
+import type { DirectionType, JustifyContentType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, reactive, ref } from 'vue'
-import type { NoticeBarModeType } from '@/package'
+import type { NoticeBarModeType } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

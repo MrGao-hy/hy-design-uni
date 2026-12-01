@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ShapeType } from '@/package/libs/typing'
+import type { ShapeType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, ref } from 'vue'
 import { onPageScroll } from '@dcloudio/uni-app'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'

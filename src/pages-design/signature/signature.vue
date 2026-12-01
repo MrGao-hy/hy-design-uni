@@ -40,7 +40,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { ISignatureExpose, SignatureResult } from '@/package'
+import type { ISignatureExpose, SignatureResult } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

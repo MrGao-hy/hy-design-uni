@@ -1,7 +1,7 @@
-import { Locale } from '@/package'
+import { Locale } from '@/uni_modules/hy-ui'
 import enUS from './en-US'
 import zhHans from './zh-Hans.ts'
-import zhCN from '@/package/libs/locale/lang/zh-CN.ts'
+import zhCN from '@/uni_modules/hy-ui/libs/locale/lang/zh-CN.ts'
 
 /**
  * 多语言文案注册

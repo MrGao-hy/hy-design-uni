@@ -4,7 +4,7 @@
 
 <script lang="ts" setup>
 import { onShow } from '@dcloudio/uni-app'
-import type { SignatureResult } from '@/package'
+import type { SignatureResult } from '@/uni_modules/hy-ui'
 import { useTranslate } from '@/composables'
 
 definePage({

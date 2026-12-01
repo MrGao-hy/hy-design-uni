@@ -1,0 +1,119 @@
+@use "../../libs/css/theme" as *;
+@use "../../libs/css/mixin" as *;
+
+/* 标题字号 */
+$hy-swiper-title-font-size: var(--hy-swiper-title-font-size, 28rpx) !default;
+/* 标题背景色 */
+$hy-swiper-title-bg: var(--hy-swiper-title-bg, rgba(0, 0, 0, 0.3)) !default;
+/* 线型指示器高度 */
+$hy-swiper-indicator-height: var(--hy-swiper-indicator-height, 4px) !default;
+/* 线型指示器滑块宽度 */
+$hy-swiper-indicator-bar-width: var(--hy-swiper-indicator-bar-width, 22px) !default;
+/* 点型指示器尺寸 */
+$hy-swiper-dot-size: var(--hy-swiper-dot-size, 6px) !default;
+/* 点型指示器选中宽度（拉伸为胶囊） */
+$hy-swiper-dot-active-width: var(--hy-swiper-dot-active-width, 20px) !default;
+/* 标题文字颜色 */
+$hy-swiper-title-color: var(--hy-swiper-title-color, #ffffff) !default;
+/* 线型指示器滑块圆角，默认跟随全局半圆角 token */
+$hy-swiper-indicator-bar-radius: var(--hy-swiper-indicator-bar-radius, #{$hy-radius-semicircle}) !default;
+/* 线型指示器滑块背景色 */
+$hy-swiper-indicator-bar-bg: var(--hy-swiper-indicator-bar-bg, #ffffff) !default;
+/* 点型指示器圆角 */
+$hy-swiper-dot-radius: var(--hy-swiper-dot-radius, #{$hy-radius-semicircle}) !default;
+/* 轮播图背景色 */
+$hy-swiper-background: var(--hy-swiper-background, #{$hy-background}) !default;
+/* 标题上下边距 */
+$hy-swiper-title-margin-tb: var(--hy-swiper-title-margin-tb, #{$hy-border-margin-padding-sm}) !default;
+/* 标题左右边距 */
+$hy-swiper-title-margin-lr: var(--hy-swiper-title-margin-lr, #{$hy-border-margin-padding-lg}) !default;
+/* 指示器下边距 */
+$hy-swiper-indicator-bottom: var(--hy-swiper-indicator-bottom, #{$hy-border-margin-padding-sm}) !default;
+/* 点型指示器间距 */
+$hy-swiper-dot-margin: var(--hy-swiper-dot-margin, #{$hy-border-margin-padding-sm}) !default;
+
+
+@include b(swiper) {
+  @include flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  @include e(wrapper) {
+    flex: 1;
+
+    @include m(item) {
+      flex: 1;
+      height: 100%;
+      background-color: $hy-swiper-background;
+
+      @include e(wrapper){
+        @include flex;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s;
+        flex: 1;
+        height: 100%;
+
+
+        @include m(image, video){
+          flex: 1;
+          height: 100%;
+        }
+
+        @include m(title) {
+          position: absolute;
+          background-color: $hy-swiper-title-bg;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          font-size: $hy-swiper-title-font-size;
+          padding: $hy-swiper-title-margin-tb $hy-swiper-title-margin-lr;
+          color: $hy-swiper-title-color;
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  @include e(indicator) {
+    position: absolute;
+    bottom: $hy-swiper-indicator-bottom;
+  }
+}
+
+
+@include b(swiper-indicator) {
+  @include e(wrapper) {
+    @include flex;
+
+    @include m(line){
+      border-radius: 100px;
+      height: $hy-swiper-indicator-height;
+
+      @include e(bar) {
+        width: $hy-swiper-indicator-bar-width;
+        height: $hy-swiper-indicator-height;
+        border-radius: $hy-swiper-indicator-bar-radius;
+        background-color: $hy-swiper-indicator-bar-bg;
+        transition: transform 0.3s;
+      }
+    }
+
+    @include m(dot) {
+      width: $hy-swiper-dot-size;
+      height: $hy-swiper-dot-size;
+      border-radius: $hy-swiper-dot-radius;
+      margin: 0 $hy-swiper-dot-margin;
+      /* 宽度弹性过渡 + 颜色渐变：切换时胶囊拉伸收缩，产生滑动流动感 */
+      transition:
+        width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.3s ease;
+
+      @include e(active) {
+        width: $hy-swiper-dot-active-width;
+      }
+    }
+  }
+}

@@ -55,7 +55,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
-import { guid, random, IconConfig } from '@/package'
+import { guid, random, IconConfig } from '@/uni_modules/hy-ui'
 import { onReachBottom } from '@dcloudio/uni-app'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import waterfallData from './data'

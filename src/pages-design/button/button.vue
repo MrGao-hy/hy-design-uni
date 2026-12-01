@@ -39,7 +39,7 @@
     <view class="hy-title">{{ t('buttonIcon') }}</view>
     <view class="hy-container">
         <hy-button
-            type="error"
+            color="green"
             :text="t('delete')"
             size="large"
             :icon="{ name: IconConfig.DELETE }"
@@ -109,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconConfig } from '@/package/libs/config'
+import { IconConfig } from '@/uni_modules/hy-ui/libs/config'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

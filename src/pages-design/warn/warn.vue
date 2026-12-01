@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ThemeModeType } from '@/package'
+import type { ThemeModeType } from '@/uni_modules/hy-ui'
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

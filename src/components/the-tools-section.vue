@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import HyIcon from '@/package/components/hy-icon/hy-icon.vue'
+import HyIcon from '@/uni_modules/hy-ui/components/hy-icon/hy-icon.vue'
 
 interface IProps {
     /** 区块标题 */

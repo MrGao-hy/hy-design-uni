@@ -640,5 +640,5 @@ $color-light: themeColor($hy-primary, '', 'light');
 - `hy-modal` 必须放在页面模板中才能配合 `useMessage` 使用,推荐放在公共根页面
 - 组件属性和事件名请通过 MCP 查询确认，不要猜测
 - 优先使用 `hy-flex`、`hy-card` 等布局组件，减少手写 CSS
-- SCSS 变量导入通过 `@/package/index.scss` 全局引入，页面中可直接使用
+- SCSS 变量导入通过 `@/uni_modules/hy-ui/index.scss` 全局引入，页面中可直接使用
 - 如果需要工具函数（如 `throttle`、`deepClone` 等），先通过 MCP `get_tool_doc` 查询文档

@@ -59,12 +59,19 @@
             </view>
         </template>
     </hy-swiper>
+
+    <!-- 高度跟随父元素：父容器定高，height="100%" 自动填满 -->
+    <view class="hy-title">{{ t('heightPercent') }}</view>
+    <view class="percent-tip">{{ t('heightPercentTip') }}</view>
+    <view class="percent-parent">
+        <hy-swiper :list="list" indicator height="100%" :radius="20"></hy-swiper>
+    </view>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { SwiperList, IndicatorMode } from '@/package'
+import type { SwiperList, IndicatorMode } from '@/uni_modules/hy-ui'
 import { config } from '@/config/config.ts'
 
 definePage({
@@ -120,6 +127,23 @@ useShareButton()
     background: rgba(128, 128, 128, 0.7);
     border-radius: $hy-radius-semicircle;
     color: #fff;
+}
+
+/* 高度跟随父元素示例说明文案 */
+.percent-tip {
+    margin: 0 32rpx 16rpx;
+    font-size: 24rpx;
+    color: $hy-text-color;
+    opacity: 0.6;
+}
+
+/* 父容器定高，内部轮播图 height="100%" 自动填满；虚线框用于观察父容器边界 */
+.percent-parent {
+    margin: 0 32rpx;
+    height: 50vh;
+    border: 2rpx dashed $hy-border-color;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 /* 布局样式，背景色由 bgColor prop 提供 */

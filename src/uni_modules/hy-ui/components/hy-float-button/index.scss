@@ -1,0 +1,123 @@
+@use "../../libs/css/theme" as *;
+@use "../../libs/css/mixin" as *;
+
+/* 触发器按钮尺寸 */
+$hy-float-button-trigger-size: var(--hy-float-button-trigger-size, 56px) !default;
+/* 触发器图标字号 */
+$hy-float-button-icon-fs: var(--hy-float-button-icon-fs, 22px) !default;
+
+@include b(float-button) {
+  position: fixed;
+  z-index: 99;
+
+  /* 触发器按钮统一为圆形，尺寸固定，避免内容撑开 */
+  @include edeep(trigger) {
+    min-width: auto !important;
+    box-sizing: border-box;
+    width: $hy-float-button-trigger-size !important;
+    height: $hy-float-button-trigger-size !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+  }
+
+  /* 触发器图标大小 */
+  @include edeep(icon) {
+    font-size: $hy-float-button-icon-fs;
+  }
+
+  /* 触发器容器层级高于动作组：动作组从按钮后方滑出/滑回时被按钮遮住 */
+  @include e(trigger-box) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 动作按钮容器：以触发器为起点沿弹出方向向外堆叠，
+     反向主轴保证 DOM 第一个动作项紧贴触发器边缘；
+     收起时整组缩放汇聚到主按钮圆心（缩放原点指向按钮中心），
+     完全被按钮遮住；层级低于触发器、高于页面内容 */
+  @include e(actions) {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.3s;
+
+    @include m(top) {
+      left: 0;
+      bottom: 100%;
+      width: 100%;
+      flex-direction: column-reverse;
+      /* 按钮中心位于容器底边下方半个按钮高度处 */
+      transform-origin: center calc(100% + #{$hy-float-button-trigger-size} / 2);
+    }
+
+    @include m(bottom) {
+      left: 0;
+      top: 100%;
+      width: 100%;
+      flex-direction: column;
+      /* 按钮中心位于容器顶边上方半个按钮高度处 */
+      transform-origin: center calc(#{$hy-float-button-trigger-size} / -2);
+    }
+
+    @include m(left) {
+      top: 0;
+      right: 100%;
+      height: 100%;
+      flex-direction: row-reverse;
+      /* 按钮中心位于容器右边右侧半个按钮宽度处 */
+      transform-origin: calc(100% + #{$hy-float-button-trigger-size} / 2) center;
+    }
+
+    @include m(right) {
+      top: 0;
+      left: 100%;
+      height: 100%;
+      flex-direction: row;
+      /* 按钮中心位于容器左边左侧半个按钮宽度处 */
+      transform-origin: calc(#{$hy-float-button-trigger-size} / -2) center;
+    }
+
+    /* 展开态：须置于方向修饰符之后以保证覆盖收起态 */
+    @include m(active) {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    :deep(.hy-icon) {
+      color: inherit
+    }
+  }
+
+  /* list 模式内置动作按钮：纯图标为紧凑圆形，与相邻动作项保持固定间距 */
+  @include edeep(item) {
+    min-width: auto !important;
+    box-sizing: border-box;
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 4px !important;
+  }
+
+  /* 带文字动作项：须置于基础样式之后，自动扩展为胶囊形 */
+  @include edeep(item--label) {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 动作项文字：小号字体，与图标保持间距 */
+  @include e(item-text) {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}

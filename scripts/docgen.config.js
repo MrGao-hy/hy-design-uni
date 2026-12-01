@@ -1,7 +1,7 @@
 const path = require('path')
 
 module.exports = {
-  components: ['../src/package/components/**/**.vue'],
+  components: ['../src/uni_modules/hy-ui/components/**/**.vue'],
   outDir: 'dist/docs',
   apiOptions: {
     jsx: false,

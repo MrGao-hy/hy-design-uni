@@ -21,7 +21,7 @@
 ## 目录结构
 
 ```
-src/package/
+src/uni_modules/hy-ui/
 ├── index.ts              # 包入口，re-export libs 下所有模块
 ├── index.scss            # 样式入口，聚合所有 SCSS
 ├── global.d.ts           # Volar 全局组件类型声明

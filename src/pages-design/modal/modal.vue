@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { type FormColumnsType, FormTypeEnum } from '@/package'
+import { type FormColumnsType, FormTypeEnum } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

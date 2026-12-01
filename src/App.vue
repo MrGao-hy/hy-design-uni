@@ -3,7 +3,7 @@ import { onThemeChange, onUnload } from '@dcloudio/uni-app'
 import { useThemeStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { enableTouchSimulation } from '@/utils'
-import type { ThemeModeType } from '@/package'
+import type { ThemeModeType } from '@/uni_modules/hy-ui'
 import { Locale } from '@/locale'
 
 const themeStore = useThemeStore()

@@ -77,8 +77,8 @@
 import { ref } from 'vue'
 import { config } from '@/config/config'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { IAvatarClickConfig } from '@/package'
-import { IconConfig } from '@/package'
+import type { IAvatarClickConfig } from '@/uni_modules/hy-ui'
+import { IconConfig } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

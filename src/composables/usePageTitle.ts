@@ -1,5 +1,5 @@
 import { onShow } from '@dcloudio/uni-app'
-import { useTranslate } from '@/package'
+import { useTranslate } from '@/uni_modules/hy-ui'
 
 /**
  * 在页面 onShow 时按当前语言设置导航栏标题

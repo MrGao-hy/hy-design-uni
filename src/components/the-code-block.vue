@@ -56,8 +56,8 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import HyIcon from '@/package/components/hy-icon/hy-icon.vue'
-import { IconConfig } from '@/package'
+import HyIcon from '@/uni_modules/hy-ui/components/hy-icon/hy-icon.vue'
+import { IconConfig } from '@/uni_modules/hy-ui'
 
 interface ICodeTab {
     label: string

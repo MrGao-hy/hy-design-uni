@@ -59,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SizeType, ShapeType } from '@/package/libs/typing'
+import type { SizeType, ShapeType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

@@ -174,7 +174,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { IActionSheetAction } from '@/package/components/hy-action-sheet/typing'
+import type { IActionSheetAction } from '@/uni_modules/hy-ui/components/hy-action-sheet/typing'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import { config } from '@/config/config.ts'
 

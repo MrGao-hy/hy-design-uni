@@ -27,10 +27,10 @@
 </template>
 
 <script setup lang="ts">
-import { useToast } from '@/package'
-import type { FormColumnsType, IFormExpose } from '@/package'
-import { FormTypeEnum } from '@/package'
-import HyFormGroup from '@/package/components/hy-form-group/hy-form-group.vue'
+import { useToast } from '@/uni_modules/hy-ui'
+import type { FormColumnsType, IFormExpose } from '@/uni_modules/hy-ui'
+import { FormTypeEnum } from '@/uni_modules/hy-ui'
+import HyFormGroup from '@/uni_modules/hy-ui/components/hy-form-group/hy-form-group.vue'
 import { reactive, ref, computed } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

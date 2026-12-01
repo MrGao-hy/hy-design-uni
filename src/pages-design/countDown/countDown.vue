@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import HyCountDown from '@/package/components/hy-count-down/hy-count-down.vue'
+import HyCountDown from '@/uni_modules/hy-ui/components/hy-count-down/hy-count-down.vue'
 import { ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

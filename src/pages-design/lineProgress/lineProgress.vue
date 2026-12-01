@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { range } from '@/package'
+import { range } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

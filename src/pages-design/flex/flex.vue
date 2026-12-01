@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import type { FlexAlign, FlexJustify } from '@/package/components/hy-flex/typing'
+import type { FlexAlign, FlexJustify } from '@/uni_modules/hy-ui/components/hy-flex/typing'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

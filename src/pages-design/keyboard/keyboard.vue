@@ -207,7 +207,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { CarKeyboardLang } from '@/package/components/hy-keyboard/typing'
+import type { CarKeyboardLang } from '@/uni_modules/hy-ui/components/hy-keyboard/typing'
 
 definePage({
     style: {

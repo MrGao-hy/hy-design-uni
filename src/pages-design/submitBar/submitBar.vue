@@ -16,8 +16,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { IconConfig } from '@/package'
-import type { SubmitBarIconMenus } from '@/package/components/hy-submit-bar/typing'
+import { IconConfig } from '@/uni_modules/hy-ui'
+import type { SubmitBarIconMenus } from '@/uni_modules/hy-ui/components/hy-submit-bar/typing'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LayoutType } from '@/package/libs/typing'
+import type { LayoutType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

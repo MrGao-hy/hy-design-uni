@@ -105,8 +105,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import HyButton from '@/package/components/hy-button/hy-button.vue'
-import HyPopup from '@/package/components/hy-popup/hy-popup.vue'
+import HyButton from '@/uni_modules/hy-ui/components/hy-button/hy-button.vue'
+import HyPopup from '@/uni_modules/hy-ui/components/hy-popup/hy-popup.vue'
 
 definePage({
     style: {

@@ -7,9 +7,9 @@
 </template>
 
 <script setup lang="ts">
-import type { TransitionModeType } from '@/package'
+import type { TransitionModeType } from '@/uni_modules/hy-ui'
 import { computed, type CSSProperties, ref } from 'vue'
-import { getWindowInfo } from '@/package'
+import { getWindowInfo } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

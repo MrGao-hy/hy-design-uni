@@ -124,11 +124,11 @@
 </template>
 
 <script setup lang="ts">
-import type { SizeType } from '@/package/libs/typing'
+import type { SizeType } from '@/uni_modules/hy-ui/libs/typing'
 import { ref, computed } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { FoldingPanelModelValue } from '@/package/components/hy-folding-panel/typing'
-import type { IFoldingPanelItemExpose } from '@/package/components/hy-folding-panel-item/typing'
+import type { FoldingPanelModelValue } from '@/uni_modules/hy-ui/components/hy-folding-panel/typing'
+import type { IFoldingPanelItemExpose } from '@/uni_modules/hy-ui/components/hy-folding-panel-item/typing'
 
 definePage({
     style: {

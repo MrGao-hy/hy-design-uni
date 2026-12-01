@@ -1,9 +1,9 @@
 <template>
     <view class="hy-title"> {{ t('basicUsage') }}</view>
     <hy-tabbar-group v-model="current" @change="onChange">
-        <hy-tabbar-item :title="t('home')" icon="home"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <view class="hy-title"> {{ t('badge') }} </view>
@@ -13,22 +13,22 @@
         v-model="current"
         @change="onChange"
     >
-        <hy-tabbar-item :title="t('home')" icon="home"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine" :value="1"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE" :value="1"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <hy-tabbar-group v-model="current" @change="onChange">
-        <hy-tabbar-item :title="t('home')" icon="home" :value="10"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME" :value="10"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <view class="hy-title"> {{ t('circleBar') }} </view>
     <hy-tabbar-group v-model="current" @change="onChange" shape="circle">
-        <hy-tabbar-item :title="t('home')" icon="home"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <view class="hy-title"> {{ t('customColor') }} </view>
@@ -39,20 +39,20 @@
         inactiveColor="green"
         bgColor="yellow"
     >
-        <hy-tabbar-item :title="t('home')" icon="home"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <view class="hy-title"> {{ t('customIcon') }} </view>
     <hy-tabbar-group v-model="current" @change="onChange">
-        <hy-tabbar-item :title="t('home')" icon="home">
+        <hy-tabbar-item :title="t('home')" :icon="IconConfig.HOME">
             <template #icon>
                 <hy-image :src="config.avatar" width="30" height="30"></hy-image>
             </template>
         </hy-tabbar-item>
-        <hy-tabbar-item :title="t('category')" icon="class"></hy-tabbar-item>
-        <hy-tabbar-item :title="t('mine')" icon="mine"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('category')" :icon="IconConfig.ALL_APPLICATION"></hy-tabbar-item>
+        <hy-tabbar-item :title="t('mine')" :icon="IconConfig.PEOPLE"></hy-tabbar-item>
     </hy-tabbar-group>
 
     <!-- 底部固定的tabbar测试 -->
@@ -61,7 +61,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import { config } from '@/config/config'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

@@ -7,10 +7,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const pkgDir = path.resolve(__dirname, '../src/package')
+const pkgDir = path.resolve(__dirname, '../src/uni_modules/hy-ui')
 const compDir = path.join(pkgDir, 'components')
 
-const webTypes = JSON.parse(fs.readFileSync(path.join(pkgDir, 'web-types.json'), 'utf-8'))
+const webTypes = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../dist/web-types.json'), 'utf-8'))
 const webComponents = webTypes.contributions.html['vue-components']
 
 // ---------- 工具函数 ----------

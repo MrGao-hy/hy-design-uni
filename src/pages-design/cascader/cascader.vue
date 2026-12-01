@@ -55,7 +55,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import geoJson from '@/package/libs/utils/address.json'
+import geoJson from '@/uni_modules/hy-ui/libs/utils/address.json'
 
 definePage({
     style: {

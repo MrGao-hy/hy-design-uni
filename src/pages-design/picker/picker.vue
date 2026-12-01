@@ -149,7 +149,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { PickerColumnVo, IPickerExpose } from '@/package'
+import type { PickerColumnVo, IPickerExpose } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

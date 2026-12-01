@@ -33,9 +33,9 @@
 </template>
 
 <script setup lang="ts">
-import type { RowCenterType, SizeType, ArrowDirectionType } from '@/package/libs'
+import type { RowCenterType, SizeType, ArrowDirectionType } from '@/uni_modules/hy-ui/libs'
 import { computed, ref } from 'vue'
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

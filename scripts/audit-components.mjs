@@ -1,6 +1,6 @@
 /**
  * 组件 API 生效性审计脚本
- * 静态分析 src/package/components 下所有组件，检测五类 API 修改后是否能真正生效：
+ * 静态分析 src/uni_modules/hy-ui/components 下所有组件，检测五类 API 修改后是否能真正生效：
  *   1. Props     —— props.ts 声明的 prop 是否在组件 .vue（去注释）中被引用
  *   2. Slots     —— web-types.json 声明的插槽是否在模板中存在 <slot> 出口
  *   3. Events    —— typing.d.ts / defineEmits 声明的事件是否存在 emit 调用或模板透传
@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as sass from 'sass'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const PKG_DIR = path.resolve(__dirname, '../src/package')
+const PKG_DIR = path.resolve(__dirname, '../src/uni_modules/hy-ui')
 const COMP_DIR = path.join(PKG_DIR, 'components')
 const LIBS_CSS_DIR = path.join(PKG_DIR, 'libs/css')
 const REPORT_DIR = path.join(__dirname, 'reports')
@@ -612,7 +612,7 @@ const orderSort = (a, b) => STATUS_LEVEL[b.status] - STATUS_LEVEL[a.status]
 const lines = []
 lines.push('# @hy-app/ui 组件 API 生效性审计报告', '')
 lines.push(`> 生成时间: ${stamp}  `)
-lines.push(`> 审计范围: \`src/package/components\` 下 **${compDirs.length}** 个组件  `)
+lines.push(`> 审计范围: \`src/uni_modules/hy-ui/components\` 下 **${compDirs.length}** 个组件  `)
 lines.push('> 检测方式: 静态分析（源码解析 + SCSS 真实编译验证），非运行时测试', '')
 lines.push('## 一、摘要', '')
 lines.push('| 检测维度 | 检查项 | 生效 | 疑似(warn) | 失效(fail) |')

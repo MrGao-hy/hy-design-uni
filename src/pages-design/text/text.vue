@@ -38,7 +38,7 @@
     <view class="hy-flex">
         <hy-text :prefixIcon="IconConfig.LOCATION" :text="t('address')"></hy-text>
         <hy-text
-            :suffixIcon="IconConfig.ARROW_RIGHT"
+            :suffix-icon="IconConfig.ARROW_RIGHT"
             :iconStyle="{ fontSize: '15px' }"
             align="right"
             :text="t('viewMore')"
@@ -77,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

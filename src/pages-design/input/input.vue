@@ -69,9 +69,9 @@
 </template>
 
 <script setup lang="ts">
-import type { ShapeType, BorderType } from '@/package/libs/typing'
+import type { ShapeType, BorderType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, ref } from 'vue'
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import type { InputType } from '@uni-helper/uni-types'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { ITableColumn } from '@/package'
+import type { ITableColumn } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

@@ -48,11 +48,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconConfig } from '@/package'
-import HyCard from '../../../package/components/hy-card/hy-card.vue'
-import HyImage from '../../../package/components/hy-image/hy-image.vue'
-import HyFlex from '@/package/components/hy-flex/hy-flex.vue'
-import HyButton from '../../../package/components/hy-button/hy-button.vue'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import type { OrderItem } from './types'
 import { computed } from 'vue'
 import { useTranslate } from '@/composables'

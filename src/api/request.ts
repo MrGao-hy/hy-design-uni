@@ -1,4 +1,4 @@
-import { Http } from '@/package'
+import { Http } from '@/uni_modules/hy-ui'
 
 const http = new Http()
 const apiMessage = (msg: string, isLogin?: boolean) => {

@@ -4,10 +4,10 @@
 </template>
 
 <script setup lang="ts">
-import HyNotify from '@/package/components/hy-notify/hy-notify.vue'
+import HyNotify from '@/uni_modules/hy-ui/components/hy-notify/hy-notify.vue'
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { INotifyExpose } from '@/package/components/hy-notify/typing'
+import type { INotifyExpose } from '@/uni_modules/hy-ui/components/hy-notify/typing'
 
 definePage({
     style: {

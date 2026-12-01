@@ -7,6 +7,13 @@
         <!--            <view class="hy-title">自定义列数</view>-->
         <!--            <hy-subsection :list="list_1" v-model="col"></hy-subsection>-->
 
+        <view class="hy-title">按钮插槽</view>
+        <hy-empty :show="true" mode="content" :img-margin="'-40rpx 0'">
+            <template #button>
+                <hy-button text="自定义按钮插槽" type="primary" size="small" shape="circle"></hy-button>
+            </template>
+        </hy-empty>
+
         <view class="hy-title">{{ t('selectType') }}</view>
         <hy-check-button
             :columns="list"
@@ -23,7 +30,7 @@
 <script setup lang="ts">
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import { computed, ref } from 'vue'
-import type { EmptyModeType } from '@/package'
+import type { EmptyModeType } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

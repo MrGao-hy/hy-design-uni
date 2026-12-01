@@ -1,4 +1,4 @@
-import { useShare, Locale } from '@/package'
+import { useShare, Locale } from '@/uni_modules/hy-ui'
 import { createSSRApp } from 'vue'
 import App from './App.vue'
 import pinia from '@/store'

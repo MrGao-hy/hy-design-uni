@@ -196,7 +196,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconConfig } from '@/package'
+import { IconConfig } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import { config } from '@/config/config.ts'
 

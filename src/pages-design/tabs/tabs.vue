@@ -17,7 +17,7 @@ import { onMounted, computed, ref } from 'vue'
 import TheOrderDom from './components/TheOrderDom.vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import type { OrderItem } from '@/pages-design/tabs/components/types'
-import type { TabsItemVo } from '@/package'
+import type { TabsItemVo } from '@/uni_modules/hy-ui'
 import { config } from '@/config/config.ts'
 
 definePage({

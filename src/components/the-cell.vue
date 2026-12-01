@@ -15,8 +15,8 @@
     </view>
 </template>
 <script setup lang="ts">
-import HyCellItem from '@/package/components/hy-cell-item/hy-cell-item.vue'
-import HyCell from '@/package/components/hy-cell/hy-cell.vue'
+import HyCellItem from '@/uni_modules/hy-ui/components/hy-cell-item/hy-cell-item.vue'
+import HyCell from '@/uni_modules/hy-ui/components/hy-cell/hy-cell.vue'
 
 interface IProps {
     title?: string

@@ -52,7 +52,7 @@
 import { computed, ref } from 'vue'
 import { config } from '@/config/config'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import { useToast } from '@/package'
+import { useToast } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

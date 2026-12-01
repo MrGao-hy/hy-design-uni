@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import HyCountTo from '@/package/components/hy-count-to/hy-count-to.vue'
+import HyCountTo from '@/uni_modules/hy-ui/components/hy-count-to/hy-count-to.vue'
 import { ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 

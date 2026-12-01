@@ -33,8 +33,8 @@
 
 <script setup lang="ts">
 import { computed, getCurrentInstance, nextTick, onMounted, ref } from 'vue'
-import type { MenuParamsVo } from '@/package/components/hy-menu/typing'
-import { getRect, debounce, IconConfig } from '@/package'
+import type { MenuParamsVo } from '@/uni_modules/hy-ui/components/hy-menu/typing'
+import { getRect, debounce, IconConfig } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 import { getData } from './data'
 

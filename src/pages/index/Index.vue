@@ -14,10 +14,10 @@
 
 <script setup lang="ts">
 import TheCell from '@/components/the-cell.vue'
-import HyModal from '@/package/components/hy-modal/hy-modal.vue'
+import HyModal from '@/uni_modules/hy-ui/components/hy-modal/hy-modal.vue'
 import { list_1, list_2, list_3, list_4, list_5, list_6, list_7, list_8, list_9 } from './index1'
 import { useThemeStore } from '@/store'
-import { useShakeService } from '@/package'
+import { useShakeService } from '@/uni_modules/hy-ui'
 import { onHide, onShow } from '@dcloudio/uni-app'
 import { storeToRefs } from 'pinia'
 const themeStore = useThemeStore()

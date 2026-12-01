@@ -184,10 +184,10 @@
 </template>
 
 <script setup lang="ts">
-import type { LoadingMode } from '@/package/libs/typing'
+import type { LoadingMode } from '@/uni_modules/hy-ui/libs/typing'
 import { ref, computed } from 'vue'
-import type { HyIconProps } from '@/package/components/hy-icon/typing'
-import { isString, useToast } from '@/package'
+import type { HyIconProps } from '@/uni_modules/hy-ui/components/hy-icon/typing'
+import { isString, useToast } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

@@ -96,9 +96,9 @@
 
 <script setup lang="ts">
 import { reactive, ref, computed } from 'vue'
-import type { FieldRuleMap } from '@/package/components/hy-form/typing'
+import type { FieldRuleMap } from '@/uni_modules/hy-ui/components/hy-form/typing'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import { useToast } from '@/package'
+import { useToast } from '@/uni_modules/hy-ui'
 
 definePage({
     style: {

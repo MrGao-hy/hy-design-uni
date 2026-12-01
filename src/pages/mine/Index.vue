@@ -119,7 +119,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { IconConfig, Locale, useCurrentLang, useToast, useTranslate } from '@/package'
+import { IconConfig, Locale, useCurrentLang, useToast, useTranslate } from '@/uni_modules/hy-ui'
 import { config } from '@/config/config'
 import { useThemeStore } from '@/store'
 import type { LocaleType } from '@/store'

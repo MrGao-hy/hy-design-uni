@@ -81,7 +81,7 @@ const CONFIG = {
     OUTPUT_DIR: resolve(__dirname, '../dist/docs/components'),
 
     // 组件目录配置
-    COMPONENTS_DIR: resolve(__dirname, '../src/package/components'),
+    COMPONENTS_DIR: resolve(__dirname, '../src/uni_modules/hy-ui/components'),
 
     // 组件查找配置
     COMPONENT_DISCOVERY: {

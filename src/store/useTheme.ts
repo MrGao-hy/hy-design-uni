@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { ThemeModeType } from '@/package'
+import type { ThemeModeType } from '@/uni_modules/hy-ui'
 
 export type LocaleType = 'zh-Hans' | 'en-US'
 

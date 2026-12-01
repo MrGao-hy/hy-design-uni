@@ -107,9 +107,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { bytesToSize, isArray } from '@/package'
+import { bytesToSize, isArray } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
-import type { FileVo, UploadFileParams } from '@/package'
+import type { FileVo, UploadFileParams } from '@/uni_modules/hy-ui'
 import { config } from '@/config/config.ts'
 
 definePage({

@@ -85,9 +85,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useQueue, IconConfig, type PopoverItemParamsVo } from '@/package'
-// 组件
-import HyButton from '../../package/components/hy-button/hy-button.vue'
+import { useQueue, IconConfig, type PopoverItemParamsVo } from '@/uni_modules/hy-ui'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
 definePage({

@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ShapeType, LeftRightType } from '@/package/libs/typing'
+import type { ShapeType, LeftRightType } from '@/uni_modules/hy-ui/libs/typing'
 import { computed, ref } from 'vue'
 import { usePageTitle, useShareButton, useTranslate } from '@/composables'
 
