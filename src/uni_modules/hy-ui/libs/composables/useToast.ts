@@ -4,9 +4,6 @@
 
 import type { ToastOptions } from '../../index'
 
-// 用于缓存全局唯一实例
-let toastInstance: any = null
-
 /**
  * useToast 适用于任意页面直接调用 toast
  * 兼容 H5 + 微信小程序 + App

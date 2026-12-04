@@ -209,10 +209,41 @@ export function generateWebTypes(options = {} as InstallOptions) {
     const webTypesData = webTypes(_options, data)
     // 将 ## Exposes 表格注入 js.properties（components-helper 原生仅生成 js.events）
     injectExposes(webTypesData, _options, data)
+    // 净化 props 类型：裸泛型/函数签名文本降级为 web-types 基础类型，避免 IDE 模板校验误报
+    sanitizePropTypes(webTypesData)
 
     write(_options, 'tags', tags)
     write(_options, 'attributes', attributes)
     write(_options, 'webTypes', webTypesData)
+}
+
+/**
+ * 净化 web-types 产物中 props 的类型字段：
+ * components-helper 会把 Markdown Type 列中的裸泛型文本（如 Partial<FieldRuleMap>，
+ * 其外层名命中内置工具类型白名单）与函数签名原样输出，IDE 无法将其映射为真实 TS 类型，
+ * 导致模板属性类型校验误报；统一降级为 web-types 基础类型（数组泛型 → array、
+ * 函数签名 → function、其余泛型 → object），结构化符号引用（{ name, source }）不变
+ */
+function sanitizePropTypes(webTypesData: WebTypes) {
+    const components = webTypesData.contributions?.html?.['vue-components'] || []
+    for (const component of components) {
+        const props = (component.props || []) as Array<{
+            type?: Array<string | { name?: string }>
+        }>
+        for (const prop of props) {
+            if (!Array.isArray(prop.type)) continue
+            prop.type = prop.type.map((item) => {
+                if (typeof item !== 'string') return item
+                // 数组泛型（array<...>）本质是数组，降级为基础类型 array
+                if (/^array(<|$)/i.test(item.trim())) return 'array'
+                // 箭头函数签名（如 (date: Date) => string）降级为 function
+                if (/\)\s*=>/.test(item)) return 'function'
+                // 其余裸泛型文本（如 Partial<FieldRuleMap>、联合中夹泛型）降级为 object
+                if (/[<>]/.test(item)) return 'object'
+                return item
+            })
+        }
+    }
 }
 
 /**

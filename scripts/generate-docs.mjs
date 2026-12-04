@@ -498,14 +498,12 @@ function extractAllPropsFromPropsFile(propsFilePath, componentName, specialConfi
                 // 处理 as 类型断言
                 processedType = processedType.replace(/\s+as\s+.*$/g, '')
                 
-                // 使用配置的类型映射转换基本类型
+                // 使用配置的类型映射转换基本类型（单词边界匹配，避免误伤复合类型名子串，如 AnyObject、BadgeNumberType）
                 Object.keys(CONFIG.TYPE_MAPPING).forEach((originalType) => {
-                    if (processedType.includes(originalType)) {
-                        processedType = processedType.replace(
-                            originalType,
-                            CONFIG.TYPE_MAPPING[originalType]
-                        )
-                    }
+                    processedType = processedType.replace(
+                        new RegExp(`\\b${originalType}\\b`, 'g'),
+                        CONFIG.TYPE_MAPPING[originalType]
+                    )
                 })
                 
                 // 特殊处理数组类型 (如 any[])

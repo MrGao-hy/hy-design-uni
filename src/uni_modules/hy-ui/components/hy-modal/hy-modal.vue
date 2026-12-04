@@ -127,6 +127,19 @@ const isMessageDriven = computed(() => {
     return !('modelValue' in vnodeProps || 'onUpdate:modelValue' in vnodeProps)
 })
 
+// 开发环境提示：被兑底规则（非显式 message）劫持为全局驱动实例的行为较隐蔽，帮助使用者定位困惑
+if (
+    process.env.NODE_ENV === 'development' &&
+    isMessageDriven.value &&
+    !props.message &&
+    messageState
+) {
+    console.warn(
+        '[hy-app] <hy-modal> 未绑定 v-model 且当前页面存在 useMessage() 状态，该实例已被接管为全局消息驱动实例，' +
+            'confirm/cancel 回调将由全局消息接管。如需独立 modal，请绑定 v-model 或显式传入 :message="false"。'
+    )
+}
+
 // 计算属性，message 驱动实例使用注入状态，独立 modal 使用自身 props
 const showModal = computed(() => {
     if (isMessageDriven.value) return messageState?.showModal.value || false
