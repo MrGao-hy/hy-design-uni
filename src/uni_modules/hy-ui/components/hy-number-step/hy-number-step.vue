@@ -262,16 +262,13 @@ const check = () => {
  * @description 输入框活动焦点
  */
 const onFocus = (event: InputOnFocusEvent) => {
-    emit('focus', event.detail.value)
+    emit('focus', Number(event.detail.value) || 0)
 }
 /**
  * @description 输入框失去焦点
  */
 const onBlur = (event: InputOnBlurEvent) => {
-    // 对输入值进行格式化
-    format(Number(event.detail.value))
-    // 发出blur事件
-    emit('blur', event.detail.value)
+    emit('blur', format(Number(event.detail.value)))
 }
 /**
  * @description 输入框值发生变化
@@ -299,15 +296,16 @@ const onInput = (e: InputOnInputEvent) => {
  * @param value 值
  */
 const emitChange = (value: number | string) => {
+    const num = Number(value)
     // 如果开启了异步变更值，则不修改内部的值，需要用户手动在外部通过v-model变更
     if (!props.asyncChange) {
         nextTick(() => {
-            emit('update:modelValue', value)
-            currentValue.value = Number(value)
+            emit('update:modelValue', num)
+            currentValue.value = num
             // this.$forceUpdate()
         })
     }
-    emit('change', value)
+    emit('change', num)
 }
 const onChange = () => {
     if (isDisabled.value(stepType.value)) {
