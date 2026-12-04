@@ -1,7 +1,7 @@
 {
   "id": "hy-ui",
   "name": "@hy-app/ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "基于 Vue3 + TypeScript 打造的 uni‑app 跨端组件库，汇聚八十余款高质量业务组件，兼容小程序、H5、App‑plus，支持主题定制、样式变量覆写与国际化，并且支持 AI 友好。",
   "main": "./index.ts",
   "private": false,
