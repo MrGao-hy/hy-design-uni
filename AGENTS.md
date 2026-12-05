@@ -316,6 +316,23 @@ npm run type-check
 
 ---
 
+## Git 提交规范
+
+### 原子提交
+
+- 提交前先将变更按主题分组，多项不相关变更必须拆分为多个原子提交，禁止混合提交
+- 每个提交只做一件事（如 props 类型清理、类型收窄、样式定位修正应分别提交），便于 revert、cherry-pick 和 CHANGELOG 追溯
+
+### 提交信息
+
+- 使用 Conventional Commits 风格：`type: 中文描述`
+- 常用 type：`feat`（新功能）、`fix`（修复）、`refactor`（重构）、`docs`（文档）、`chore`（构建/工具）、`perf`（性能）、`style`（样式）、`test`（测试）
+- 描述使用中文，简明说明变更意图
+
+**AI 注意**：执行 `git commit` 前必须先检查变更分组；如发现多主题混合，需按主题分次 `git add` 并分别提交。
+
+---
+
 ## 测试规范
 
 ### 测试框架
