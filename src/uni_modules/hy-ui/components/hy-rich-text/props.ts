@@ -1,4 +1,4 @@
-import type { PropType } from 'vue'
+import type { CSSProperties, PropType } from 'vue'
 
 /**
  * hy-rich-text 基于 mp-html v2.5.2 的解析器与 node 递归渲染，
@@ -73,8 +73,7 @@ const props = {
     },
     /** 标签的默认样式 */
     tagStyle: {
-        type: Object as PropType<Record<string, string>>,
-        default: () => ({})
+        type: Object as PropType<CSSProperties>
     },
     /** 是否使用锚点链接（传入数字可作为跳转偏移量） */
     useAnchor: {
@@ -88,8 +87,7 @@ const props = {
     },
     /** 定义需要用到的外部样式 */
     customStyle: {
-        type: [String, Object] as PropType<string | Record<string, string>>,
-        default: ''
+        type: Object as PropType<CSSProperties>
     }
 }
 

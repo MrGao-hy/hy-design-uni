@@ -1,4 +1,4 @@
-import type { PropType, ExtractPropTypes } from 'vue'
+import type { PropType, ExtractPropTypes, CSSProperties } from 'vue'
 import type { KeyboardModeType, CarKeyboardLang } from './typing'
 
 export const keyboardProps = {
@@ -93,8 +93,7 @@ export const keyboardProps = {
     },
     /** 定义需要用到的外部样式 */
     customStyle: {
-        type: Object as PropType<Record<string, string | number>>,
-        default: () => ({})
+        type: Object as PropType<CSSProperties>
     },
     /** 自定义外部类名 */
     customClass: String

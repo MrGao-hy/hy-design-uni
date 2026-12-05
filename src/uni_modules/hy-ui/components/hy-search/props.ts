@@ -66,8 +66,7 @@ const searchProps = {
     },
     /** 右侧控件的样式，对象形式 */
     actionStyle: {
-        type: Object as PropType<CSSProperties>,
-        default: () => {}
+        type: Object as PropType<CSSProperties>
     },
     /** 输入框内容水平对齐方式 */
     inputAlign: {
@@ -76,8 +75,7 @@ const searchProps = {
     },
     /** 自定义输入框样式，对象形式 */
     inputStyle: {
-        type: Object as PropType<CSSProperties>,
-        default: () => {}
+        type: Object as PropType<CSSProperties>
     },
     /** 是否启用输入框 */
     disabled: {

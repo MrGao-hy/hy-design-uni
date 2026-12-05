@@ -87,8 +87,7 @@ const tagProps = {
     icon: Object as PropType<Partial<HyIconProps>>,
     /** 定义需要用到的外部样式 */
     customStyle: {
-        type: Object as PropType<CSSProperties>,
-        default: () => {}
+        type: Object as PropType<CSSProperties>
     },
     /** 自定义外部类名 */
     customClass: {

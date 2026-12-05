@@ -41,7 +41,6 @@ const readMoreProps = {
     /** 显示阴影的样式 */
     shadowStyle: {
         type: Object as PropType<CSSProperties>,
-        default: () => {}
     },
     /** 定义需要用到的外部样式 */
     customStyle: Object as PropType<CSSProperties>,

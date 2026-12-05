@@ -25,7 +25,6 @@ $hy-index-bar-toast-background: var(--hy-index-bar-toast-background, #{$hy-backg
 /* 注意：e()混入按当前父选择器拼接类名，索引列表与气泡样式必须平铺在块级，
    不能嵌套进 e(sidebar)，否则生成 .hy-index-bar__sidebar__index--list 错误类名 */
 @include b(index-bar) {
-  position: fixed;
   width: 100%;
 
   /* 滚动容器 */
@@ -59,7 +58,7 @@ $hy-index-bar-toast-background: var(--hy-index-bar-toast-background, #{$hy-backg
   @include e(index) {
     @include m(list) {
       /* 作为气泡的定位祖先，气泡 top 相对列表顶部计算，与页面滚动/视口位置无关 */
-      position: relative;
+      position: fixed;
       display: flex;
       flex-direction: column;
       align-items: center;

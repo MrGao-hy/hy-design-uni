@@ -128,8 +128,7 @@ const inputProps = {
     },
     /** 输入框后置图标 */
     suffixIcon: {
-        type: Object as PropType<Partial<HyIconProps>>,
-        default: () => {}
+        type: Object as PropType<Partial<HyIconProps>>
     },
     /**
      * 边框类型
@@ -164,8 +163,7 @@ const inputProps = {
     },
     /** 定义需要用到的外部样式 */
     customStyle: {
-        type: Object as PropType<CSSProperties>,
-        default: () => {}
+        type: Object as PropType<CSSProperties>
     },
     /** 自定义外部类名 */
     customClass: String
