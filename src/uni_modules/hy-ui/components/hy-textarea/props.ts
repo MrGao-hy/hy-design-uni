@@ -28,7 +28,7 @@ const textareaProps = {
      * */
     confirmType: {
         type: String as PropType<TextareaConfirmType>,
-        default: 'done'
+        default: 'return'
     },
     /** 是否禁用 */
     disabled: {
