@@ -1,8 +1,8 @@
 @use "../../libs/css/mixin" as *;
 @use "../../libs/css/theme" as *;
 
-/* 面板宽度（两侧留边） */
-$hy-action-sheet-width: var(--hy-action-sheet-width, calc(100vw - 20px)) !default;
+/* 面板宽度 */
+$hy-action-sheet-width: var(--hy-action-sheet-width, calc(100vw)) !default;
 /* 选项高度 */
 $hy-action-sheet-item-height: var(--hy-action-sheet-item-height, 48px) !default;
 /* 头部行高 */

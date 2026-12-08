@@ -13,11 +13,7 @@
         >
             <view
                 :class="`hy-action-sheet ${customClass}`"
-                :style="`${
-                    (actions && actions.length) || (panels && panels.length)
-                        ? 'margin: 0 10px calc(var(--window-bottom) + 10px) 10px; border-radius: 16px;'
-                        : 'margin-bottom: var(--window-bottom);'
-                } ${customStyle}`"
+                :style="`margin-bottom: var(--window-bottom); ${customStyle}`"
             >
                 <!-- 标题 -->
                 <view
