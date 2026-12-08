@@ -1,104 +1,96 @@
 <template>
-    <view>
-        <hy-popup
-            :show="showPopup"
-            :duration="duration"
-            mode="bottom"
-            :close-on-click-overlay="closeOnClickOverlay"
-            :safe-area-inset-bottom="safeAreaInsetBottom"
-            @open="onOpen"
-            @close="onClose"
-            :z-index="zIndex"
-            :round="round"
+    <hy-popup
+        :show="showPopup"
+        :duration="duration"
+        mode="bottom"
+        :close-on-click-overlay="closeOnClickOverlay"
+        :safe-area-inset-bottom="safeAreaInsetBottom"
+        @open="onOpen"
+        @close="onClose"
+        :z-index="zIndex"
+        :round="round"
+    >
+        <view
+            :class="`hy-action-sheet ${customClass}`"
+            :style="`margin-bottom: var(--window-bottom); ${customStyle}`"
         >
+            <!-- 标题 -->
             <view
-                :class="`hy-action-sheet ${customClass}`"
-                :style="`margin-bottom: var(--window-bottom); ${customStyle}`"
+                v-if="title"
+                :class="`hy-action-sheet__header ${customHeaderClass}`"
+                :style="titleStyle"
             >
-                <!-- 标题 -->
-                <view
-                    v-if="title"
-                    :class="`hy-action-sheet__header ${customHeaderClass}`"
-                    :style="titleStyle"
-                >
-                    {{ title }}
-                    <hy-icon
-                        customClass="hy-action-sheet__close"
-                        class="hy-action-sheet__close"
-                        name="close"
-                        @click="onClose"
-                    />
-                </view>
-                <!-- 标题 -->
-
-                <!-- 选项卡 -->
-                <view class="hy-action-sheet__actions" v-if="actions && actions.length">
-                    <view
-                        v-for="(action, rowIndex) in actions"
-                        :key="rowIndex"
-                        :class="`hy-action-sheet__action ${
-                            action?.disabled ? 'hy-action-sheet__action--disabled' : ''
-                        }  ${action?.loading ? 'hy-action-sheet__action--loading' : ''}`"
-                        :style="`color: ${action?.color}`"
-                        @click="onSelect(rowIndex, 'action')"
-                    >
-                        <hy-loading :show="!!action?.loading" mode="circle" />
-                        <view v-if="!action?.loading" class="hy-action-sheet__name">{{
-                            action?.name
-                        }}</view>
-                        <view
-                            v-if="!action?.loading && action?.sub"
-                            class="hy-action-sheet__subname"
-                        >
-                            {{ action?.sub }}
-                        </view>
-                    </view>
-                </view>
-                <!-- 选项卡 -->
-
-                <!-- 自定义面板 -->
-                <view v-if="formatPanels && formatPanels.length">
-                    <view
-                        v-for="(panel, rowIndex) in formatPanels"
-                        :key="rowIndex"
-                        class="hy-action-sheet__panels"
-                    >
-                        <view class="hy-action-sheet__panels-content">
-                            <view
-                                v-for="(col, colIndex) in panel"
-                                :key="colIndex"
-                                class="hy-action-sheet__panel"
-                                @click="onSelect(rowIndex, 'panels', colIndex)"
-                            >
-                                <image
-                                    class="hy-action-sheet__panel-img"
-                                    :src="(col as any).iconUrl"
-                                />
-                                <view class="hy-action-sheet__panel-title">{{
-                                    (col as any).name
-                                }}</view>
-                            </view>
-                        </view>
-                    </view>
-                </view>
-                <!-- 自定义面板 -->
-
-                <!-- 面板插槽 -->
-                <slot />
-                <!-- 自定义面板 -->
-
-                <!-- 取消按钮 -->
-                <hy-button
-                    v-if="cancelText"
-                    :text="cancelText"
-                    shape="circle"
-                    custom-class="hy-action-sheet__cancel"
-                    @click="handleCancel"
-                ></hy-button>
-                <!-- 取消按钮 -->
+                {{ title }}
+                <hy-icon
+                    customClass="hy-action-sheet__close"
+                    class="hy-action-sheet__close"
+                    name="close"
+                    @click="onClose"
+                />
             </view>
-        </hy-popup>
-    </view>
+            <!-- 标题 -->
+
+            <!-- 选项卡 -->
+            <view class="hy-action-sheet__actions" v-if="actions && actions.length">
+                <view
+                    v-for="(action, rowIndex) in actions"
+                    :key="rowIndex"
+                    :class="`hy-action-sheet__action ${
+                        action?.disabled ? 'hy-action-sheet__action--disabled' : ''
+                    }  ${action?.loading ? 'hy-action-sheet__action--loading' : ''}`"
+                    :style="`color: ${action?.color}`"
+                    @click="onSelect(rowIndex, 'action')"
+                >
+                    <hy-loading :show="!!action?.loading" mode="circle" />
+                    <view v-if="!action?.loading" class="hy-action-sheet__name">{{
+                        action?.name
+                    }}</view>
+                    <view v-if="!action?.loading && action?.sub" class="hy-action-sheet__subname">
+                        {{ action?.sub }}
+                    </view>
+                </view>
+            </view>
+            <!-- 选项卡 -->
+
+            <!-- 自定义面板 -->
+            <view v-if="formatPanels && formatPanels.length">
+                <view
+                    v-for="(panel, rowIndex) in formatPanels"
+                    :key="rowIndex"
+                    class="hy-action-sheet__panels"
+                >
+                    <view class="hy-action-sheet__panels-content">
+                        <view
+                            v-for="(col, colIndex) in panel"
+                            :key="colIndex"
+                            class="hy-action-sheet__panel"
+                            @click="onSelect(rowIndex, 'panels', colIndex)"
+                        >
+                            <image class="hy-action-sheet__panel-img" :src="(col as any).iconUrl" />
+                            <view class="hy-action-sheet__panel-title">{{
+                                (col as any).name
+                            }}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <!-- 自定义面板 -->
+
+            <!-- 面板插槽 -->
+            <slot />
+            <!-- 自定义面板 -->
+
+            <!-- 取消按钮 -->
+            <hy-button
+                v-if="cancelText"
+                :text="cancelText"
+                shape="circle"
+                custom-class="hy-action-sheet__cancel"
+                @click="handleCancel"
+            ></hy-button>
+            <!-- 取消按钮 -->
+        </view>
+    </hy-popup>
 </template>
 
 <script lang="ts">
